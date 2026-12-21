@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>GAUTAM AI — MAYAJAL Unified Demo (V51)</title>
+<style>
+:root{
+  --bg:#070a16;--panel:#10172c;--panel2:#151f3b;--line:#819bff33;
+  --cyan:#43e8ff;--violet:#a77bff;--pink:#ff62c6;--muted:#9aa8c8;--white:#f4f7ff;
+  --ok:#52e6ae;--warn:#ffd166
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#1b2450 0,#0a1022 38%,var(--bg) 75%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{color:inherit;cursor:pointer}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:16px 15px 96px;position:relative}
+.app.locked{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#42eaff,#8668ff 58%,#ff63c6);display:grid;place-items:center;color:#080b18;font-weight:900;font-size:19px;box-shadow:0 0 25px #725cff66}
+.brand h1{font-size:17px;letter-spacing:2px;margin:0}
+.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:2px;margin-top:2px}
+.status{font-size:9px;color:#8ef5ce;border:1px solid #39d9a64a;background:#39d9a611;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.view{display:none}.view.active{display:block}
+.hero,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#151e3bdf,#0c1228ed);border-radius:22px;padding:16px;box-shadow:0 16px 40px #0004}
+.eyebrow{font-size:9px;letter-spacing:2px;color:var(--cyan);font-weight:800}
+.hero h2,.page-title{margin:6px 0 6px;line-height:1.15}
+.hero h2{font-size:25px}.page-title{font-size:21px}
+.muted{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.core-wrap{height:185px;display:grid;place-items:center;position:relative;margin:6px 0}
+.web{position:absolute;width:176px;height:176px;border:1px solid #56cfff55;border-radius:50%;animation:spin 35s linear infinite}
+.ring{position:absolute;width:136px;height:136px;border:1px dashed #a77bff99;border-radius:50%;animation:spin 20s linear infinite reverse}
+.core{width:84px;height:84px;border-radius:50%;z-index:2;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 25%,#283c70,#111a39 65%,#080d20);border:1px solid #7feaffaa;box-shadow:0 0 18px #43e8ff66,0 0 42px #8668ff55}
+.core b{font-size:22px;letter-spacing:2px}.core small{display:block;font-size:8px;letter-spacing:2px;color:var(--cyan)}
+.foot{display:flex;justify-content:space-between;color:#9eafd4;font-size:9px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:18px 2px 9px}
+.section-head h3{font-size:14px;margin:0}.section-head span{font-size:9px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tool{border:1px solid var(--line);border-radius:16px;padding:12px;background:linear-gradient(145deg,#141d36e8,#0d1428);min-height:98px;text-align:left}
+.tool:hover{border-color:#7b8fff88}
+.tool strong{display:block;font-size:12px;margin-top:6px}.tool small{display:block;color:var(--muted);font-size:9px;line-height:1.4;margin-top:4px}
+.daily{border:1px solid var(--line);border-radius:17px;background:#0f172e;padding:13px}
+.video-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;border-top:1px solid #ffffff0d}
+.video-row:first-child{border-top:0;padding-top:0}
+.num{width:24px;height:24px;border-radius:8px;background:#26345c;display:grid;place-items:center;font-size:10px;color:#b6c6ff;flex:0 0 auto}
+.pill{font-size:9px;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:#b9caff;background:#131d36;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:#39d9a655}
+.field{width:100%;background:#080f22;border:1px solid #7189c755;border-radius:11px;padding:10px 11px;color:white;outline:none;margin:7px 0;font-size:12px}
+.field:focus{border-color:var(--cyan)}
+textarea.field{min-height:82px;resize:vertical}
+.primary{border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(100deg,#31cce9,#8a69ff);color:#07101f;font-weight:800;font-size:11px;width:100%;margin-top:6px}
+.secondary{border:1px solid var(--line);border-radius:10px;background:#182342;padding:8px 10px;font-size:10px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.notice{background:#17213b;border-left:3px solid var(--cyan);padding:10px;border-radius:8px;color:#c5d1ee;font-size:10px;line-height:1.55;margin-top:10px;white-space:pre-wrap}
+.back{border:1px solid var(--line);background:#17213d;border-radius:10px;padding:7px 11px;font-size:10px;margin-bottom:10px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#080d1bf0;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:10}
+.nav{border:0;background:none;color:#8290b3;font-size:9px;display:grid;justify-items:center;gap:2px}
+.nav.active{color:var(--cyan)}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#202d50;border:1px solid #7f9bff66;padding:9px 14px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1}
+.auth-screen{max-width:480px;min-height:100vh;margin:auto;padding:24px 18px;display:grid;align-content:center}
+.auth-card{border:1px solid #819bff44;background:linear-gradient(145deg,#151e3bee,#0c1228f5);border-radius:24px;padding:22px}
+.auth-error{font-size:10px;color:#ff9eaf;min-height:15px;margin-top:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<section class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div class="logo">G</div>
+      <div><h1 style="margin:0;font-size:20px;letter-spacing:2px">GAUTAM AI</h1><small style="color:var(--muted);font-size:10px">V51 UNIFIED BROWSER DEMO</small></div>
+    </div>
+    <label style="font-size:10px;color:#c3cdec">Username / Email</label>
+    <input class="field" id="authUser" value="gautam_creator">
+    <label style="font-size:10px;color:#c3cdec">Password (demo session only)</label>
+    <input class="field" id="authPass" type="password" value="demo1234">
+    <div class="row">
+      <button class="primary" id="loginBtn" type="button">Login to Demo</button>
+      <button class="secondary" id="quickBtn" type="button" style="padding:11px">Quick Enter</button>
+    </div>
+    <div class="auth-error" id="authErr"></div>
+  </div>
+</section>
+
+<main class="app locked" id="mainApp">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">G</div>
+      <div><h1>GAUTAM AI</h1><small>MAYAJAL • V51 DEMO</small></div>
+    </div>
+    <div class="row" style="flex:0;gap:5px">
+      <span class="status" id="apiBadge">● LOCAL DEMO</span>
+      <button class="secondary" id="logoutBtn" type="button">Exit</button>
+    </div>
+  </header>
+
+  <section id="home" class="view active">
+    <div class="hero">
+      <div class="eyebrow">COMMAND CENTER</div>
+      <h2>Think Beyond.<br>Ship V51 Cleanly.</h2>
+      <p class="muted">Interactive browser preview combining V1–V4 UI shell, V32–V41 YouTube tools, and V42–V51 Anime/Wav2Lip pipeline.</p>
+      <div class="core-wrap">
+        <div class="web"></div><div class="ring"></div>
+        <div class="core"><div><b>G</b><span>V51 CORE</span></div></div>
+      </div>
+      <div class="foot"><span>● 5-VIDEO DAILY QUEUE</span><span id="activeServerLabel">NO BACKEND BOUND</span></div>
+    </div>
+
+    <div class="section-head"><h3>Workspaces</h3><span>CLICK TO OPEN</span></div>
+    <div class="grid">
+      <button class="tool" data-open="assistant">✦<strong>AI Assistant</strong><small>Hindi/English brief & prompt builder</small></button>
+      <button class="tool" data-open="youtube">▶<strong>YouTube Suite</strong><small>Trends, SEO, competitor & OAuth preview</small></button>
+      <button class="tool" data-open="studio">◈<strong>MAYAJAL Studio</strong><small>Storyboard, script & 5-video queue</small></button>
+      <button class="tool" data-open="lipsync">◉<strong>Anime & LipSync</strong><small>V42–V51 mouth/Wav2Lip check</small></button>
+      <button class="tool" data-open="library">▣<strong>Video Library</strong><small>Session briefs & render jobs (01–05)</small></button>
+      <button class="tool" data-open="backend">⌘<strong>Backend & Privacy</strong><small>/health test & 7-day retention</small></button>
+    </div>
+
+    <div class="section-head"><h3>Daily Queue</h3><span>01–05</span></div>
+    <div class="daily" id="queueList"></div>
+  </section>
+
+  <section id="assistant" class="view">
+    <button class="back" data-home>← Home</button>
+    <div class="panel">
+      <div class="eyebrow">V9 / V10</div>
+      <h2 class="page-title">AI Assistant</h2>
+      <select id="aiLang" class="field">
+        <option>Hindi + English</option><option>Hindi</option><option>English</option>
+      </select>
+      <textarea id="aiPrompt" class="field" placeholder="Ask a topic, research question, or script hook..."></textarea>
+      <button class="primary" id="runAiBtn" type="button">Generate Demo Response</button>
+      <div class="notice" id="aiOut" hidden></div>
+    </div>
+  </section>
+
+  <section id="youtube" class="view">
+    <button class="back" data-home>← Home</button>
+    <div class="panel">
+      <div class="eyebrow">V32–V41</div>
+      <h2 class="page-title">YouTube Research & SEO</h2>
+      <select id="ytMode" class="field">
+        <option>Daily Trending (V32/V36)</option>
+        <option>Competitor Gap (V37)</option>
+        <option>SEO & Title/Thumb (V38/V39)</option>
+        <option>OAuth Owner Analytics (V34/V35)</option>
+      </select>
+      <input id="ytTopic" class="field" placeholder="Niche or keyword (e.g. Hindi mystery anime)">
+      <button class="primary" id="runYtBtn" type="button">Run Demo Report</button>
+      <div class="notice" id="ytOut" hidden></div>
+    </div>
+  </section>
+
+  <section id="studio" class="view">
+    <button class="back" data-home>← Home</button>
+    <div class="panel">
+      <div class="eyebrow">V40–V42</div>
+      <h2 class="page-title">MAYAJAL Studio</h2>
+      <input id="projTitle" class="field" placeholder="Episode or Short title">
+      <select id="projSlot" class="field">
+        <option value="01">01 — Anime Story (~10 min)</option>
+        <option value="02">02 — Narrated Story (~10 min)</option>
+        <option value="03">03 — Short A (Vertical)</option>
+        <option value="04">04 — Short B (Vertical)</option>
+        <option value="05">05 — Short C (Vertical)</option>
+      </select>
+      <button class="primary" id="addBriefBtn" type="button">Queue Brief into Library</button>
+      <div class="notice" id="studioOut" hidden></div>
+    </div>
+  </section>
+
+  <section id="lipsync" class="view">
+    <button class="back" data-home>← Home</button>
+    <div class="panel">
+      <div class="eyebrow">V42–V51</div>
+      <h2 class="page-title">Anime & Wav2Lip Checker</h2>
+      <select id="lsPreset" class="field">
+        <option>V51 Bundled Wav2Lip Runtime</option>
+        <option>V49 Mouth Sync Calibration</option>
+        <option>V47 Hindi Dialogue + Subtitles</option>
+      </select>
+      <input id="lsCheckpoint" class="field" value="models/wav2lip/checkpoints/wav2lip_gan.pth">
+      <button class="primary" id="checkLsBtn" type="button">Simulate Bundle Preflight</button>
+      <div class="notice" id="lsOut" hidden></div>
+    </div>
+  </section>
+
+  <section id="library" class="view">
+    <button class="back" data-home>← Home</button>
+    <div class="panel">
+      <div class="eyebrow">SESSION LIBRARY</div>
+      <h2 class="page-title">Video Library</h2>
+      <div id="libList" class="notice">No briefs queued yet. Use MAYAJAL Studio to add one.</div>
+    </div>
+  </section>
+
+  <section id="backend" class="view">
+    <button class="back" data-home>← Home</button>
+    <div class="panel">
+      <div class="eyebrow">V4 + BLUEPRINT</div>
+      <h2 class="page-title">Backend & Privacy</h2>
+      <input id="baseUrl" class="field" type="url" placeholder="http://127.0.0.1:8000">
+      <button class="primary" id="healthBtn" type="button">Test GET /health</button>
+      <div class="notice" id="healthOut">Not tested yet.</div>
+      <div class="row" style="margin-top:10px">
+        <button class="secondary" id="clearSessionBtn" type="button">Clear Demo History (7-day policy)</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="bottom">
+    <button class="nav active" data-tab="home">⌂<br>Home</button>
+    <button class="nav" data-tab="assistant">✦<br>AI</button>
+    <button class="nav" data-tab="youtube">▶<br>YT</button>
+    <button class="nav" data-tab="studio">◈<br>Studio</button>
+    <button class="nav" data-tab="lipsync">◉<br>LipSync</button>
+    <button class="nav" data-tab="backend">⌘<br>Server</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</main>
+
+<script>
+const slots = [
+  ['01','Anime Story — ~10m','Storyboard + Hindi TTS'],
+  ['02','Story Video — ~10m','Narration + Captions'],
+  ['03','Short A','Vertical 9:16'],
+  ['04','Short B','Vertical 9:16'],
+  ['05','Short C','Vertical 9:16']
+];
+const library = [];
+const toast = document.getElementById('toast');
+let tTimer;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>toast.classList.remove('show'),1800)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.tab===id));
+  if(id==='library')renderLibrary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQueue(){
+  document.getElementById('queueList').innerHTML = slots.map(([n,title,sub])=>{
+    const hit = library.find(x=>x.slot===n);
+    return `<div class="video-row"><div class="num">${n}</div><div style="flex:1"><b style="font-size:11px;display:block">${esc(hit?hit.title:title)}</b><small style="font-size:9px;color:var(--muted)">${esc(sub)}</small></div><span class="pill ${hit?'ok':''}">${hit?'QUEUED':'READY'}</span></div>`;
+  }).join('');
+}
+function renderLibrary(){
+  const el = document.getElementById('libList');
+  el.innerHTML = library.length
+    ? library.map((x,i)=>`<div style="padding:7px 0;border-bottom:1px solid #ffffff14"><b>${i+1}. [${esc(x.slot)}] ${esc(x.title)}</b><br><small style="color:var(--muted)">Status: Draft Brief (requires worker render)</small></div>`).join('')
+    : 'No briefs queued yet. Use MAYAJAL Studio to add one.';
+}
+function enterApp(label){
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('mainApp').classList.remove('locked');
+  renderQueue();
+  openView('home');
+  notify('Entered ' + label);
+}
+document.getElementById('quickBtn').onclick = ()=>enterApp('Quick Demo');
+document.getElementById('loginBtn').onclick = ()=>{
+  const u = document.getElementById('authUser').value.trim();
+  const p = document.getElementById('authPass').value;
+  if(!u || p.length < 4){document.getElementById('authErr').textContent='Enter username & 4+ char demo password.';return;}
+  enterApp(u);
+};
+document.getElementById('logoutBtn').onclick = ()=>{
+  document.getElementById('mainApp').classList.add('locked');
+  document.getElementById('authScreen').style.display='grid';
+};
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openView(b.dataset.open));
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>openView('home'));
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>openView(b.dataset.tab));
+
+document.getElementById('runAiBtn').onclick = ()=>{
+  const q = document.getElementById('aiPrompt').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const out = document.getElementById('aiOut');
+  out.hidden = false;
+  out.textContent = q
+    ? `[${lang} Demo Draft]\nPrompt: "${q}"\nNext step: Route via FastAPI /assistant/ask -> local_ai.py adapter.`
+    : 'Please type a prompt first.';
+};
+document.getElementById('runYtBtn').onclick = ()=>{
+  const mode = document.getElementById('ytMode').value;
+  const topic = document.getElementById('ytTopic').value.trim() || 'general';
+  const out = document.getElementById('ytOut');
+  out.hidden = false;
+  out.textContent = `${mode}\nTopic: ${topic}\nSource status: Demo placeholder (connect YouTube Data API v3 + OAuth in backend for live figures).`;
+};
+document.getElementById('addBriefBtn').onclick = ()=>{
+  const title = document.getElementById('projTitle').value.trim();
+  const slot = document.getElementById('projSlot').value;
+  const out = document.getElementById('studioOut');
+  out.hidden = false;
+  if(!title){out.textContent='Enter a title first.';return;}
+  library.push({slot,title});
+  renderQueue();
+  out.textContent = `Queued [${slot}] "${title}" in session library.`;
+  notify('Brief queued');
+};
+document.getElementById('checkLsBtn').onclick = ()=>{
+  const preset = document.getElementById('lsPreset').value;
+  const ck = document.getElementById('lsCheckpoint').value.trim();
+  const out = document.getElementById('lsOut');
+  out.hidden = false;
+  out.textContent = `Preset: ${preset}\nCheckpoint path: ${ck}\nNote: Browser demo cannot inspect local disk; run backend/tools/check_lipsync_bundle.py on your PC.`;
+};
+document.getElementById('healthBtn').onclick = async ()=>{
+  const raw = document.getElementById('baseUrl').value.trim();
+  const out = document.getElementById('healthOut');
+  try{
+    const u = new URL(raw);
+    const res = await fetch(u.origin + '/health');
+    const txt = await res.text();
+    document.getElementById('apiBadge').textContent = res.ok ? '● API ONLINE' : '● API ERR';
+    document.getElementById('activeServerLabel').textContent = u.origin;
+    out.textContent = `HTTP ${res.status}: ${txt.slice(0,300)}`;
+  }catch(e){
+    document.getElementById('apiBadge').textContent = '● OFFLINE';
+    out.textContent = `Health check failed (${e.message}). Ensure FastAPI is running with CORS enabled.`;
+  }
+};
+document.getElementById('clearSessionBtn').onclick = ()=>{
+  library.length = 0;
+  renderQueue();
+  renderLibrary();
+  notify('Demo session cleared');
+};
+</script>
+</body>
+</html>
